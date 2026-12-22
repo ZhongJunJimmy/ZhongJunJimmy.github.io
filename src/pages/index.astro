@@ -1,0 +1,83 @@
+---
+import { Image, getImage } from 'astro:assets';
+import portrait from '../../images/profile.jpg';
+import Base from '../layouts/Base.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import Timeline from '../components/Timeline.astro';
+import { profile } from '../content/en';
+
+const { sections, labels } = profile;
+const shareImage = await getImage({ src: portrait, width: 800, height: 800, format: 'jpeg', quality: 82 });
+const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Taipei' }).format();
+---
+
+<Base shareImage={shareImage.src}>
+  <a class="skip-link" href="#main">{labels.skip}</a>
+  <header class="shell site-header">
+    <a class="wordmark" href="/">{profile.name}</a>
+    <nav aria-label={labels.navigation}>
+      <ul class="nav-links flex flex-wrap" role="list">
+        {Object.entries(sections).map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <ThemeToggle />
+  </header>
+
+  <main class="shell" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <h1 id="name">{profile.name}</h1>
+        <p class="hero-meta">{profile.title}<span aria-hidden="true"></span>{profile.location}</p>
+        <p class="slogan">{profile.slogan.map((line) => <span>{line}</span>)}</p>
+        <p class="hero-intro muted">{profile.introduction}</p>
+        <SocialLinks links={profile.heroLinks} />
+      </div>
+      <div class="portrait">
+        <Image
+          src={portrait}
+          alt={profile.name}
+          width={384}
+          height={384}
+          widths={[240, 384, 768]}
+          sizes="(min-width: 760px) 384px, 240px"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">{sections.about}</h2>
+      <div class="prose-copy">
+        {profile.about.map((text) => <p>{text}</p>)}
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">{sections.experience}</h2>
+      <Timeline entries={profile.experience} showMarkers />
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">{sections.education}</h2>
+      <Timeline entries={profile.education} />
+    </section>
+
+    <section class="section" id="currently" aria-labelledby="currently-heading">
+      <h2 id="currently-heading">{sections.currently}</h2>
+      <ul class="currently-list" role="list">
+        {profile.currently.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+  </main>
+
+  <footer class="shell site-footer" id="contact" aria-labelledby="contact-heading">
+    <div class="section">
+      <h2 id="contact-heading">{sections.contact}</h2>
+      <SocialLinks links={profile.footerLinks} />
+    </div>
+    <p class="copyright muted">© {year} {profile.name}</p>
+  </footer>
+</Base>

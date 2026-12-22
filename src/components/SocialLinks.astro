@@ -1,0 +1,15 @@
+---
+interface Props {
+  links: readonly { label: string; href: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<ul class="social flex flex-wrap gap-x-6 gap-y-2" role="list">
+  {links.map(({ label, href }) => (
+    <li>
+      <a href={href}>{label}<span aria-hidden="true">↗</span></a>
+    </li>
+  ))}
+</ul>

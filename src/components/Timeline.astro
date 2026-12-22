@@ -1,0 +1,30 @@
+---
+interface Props {
+  entries: readonly {
+    organization: string;
+    role: string;
+    program?: string;
+    dates: string;
+    location?: string;
+  }[];
+  showMarkers?: boolean;
+}
+
+const { entries, showMarkers = false } = Astro.props;
+---
+
+<ol class:list={['history', { 'history--timeline': showMarkers }]} role="list">
+  {entries.map(({ organization, role, program, dates, location }) => (
+    <li class="history-entry">
+      <div>
+        <h3>{organization}</h3>
+        {program && <p>{program}</p>}
+        <p class="muted">{role}</p>
+      </div>
+      <div class="history-meta muted">
+        <p>{dates}</p>
+        {location && <p>{location}</p>}
+      </div>
+    </li>
+  ))}
+</ol>

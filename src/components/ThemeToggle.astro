@@ -1,0 +1,35 @@
+---
+import { profile } from '../content/en';
+
+const { darkMode } = profile.labels;
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" hidden>
+  {darkMode}
+</button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+  if (toggle) {
+    const isDark = () => root.dataset.theme === 'dark' || (!root.dataset.theme && systemTheme.matches);
+    const update = () => toggle.setAttribute('aria-pressed', String(isDark()));
+
+    toggle.addEventListener('click', () => {
+      const theme = isDark() ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      try {
+        localStorage.setItem('jimmy-color-theme', theme);
+      } catch {
+        // The current page still reflects the selected theme.
+      }
+      update();
+    });
+
+    systemTheme.addEventListener('change', update);
+    update();
+    toggle.hidden = false;
+  }
+</script>

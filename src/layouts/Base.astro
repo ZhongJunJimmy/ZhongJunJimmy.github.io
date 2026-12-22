@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import { profile } from '../content/en';
+
+interface Props {
+  shareImage: string;
+}
+
+const { shareImage } = Astro.props;
+const title = `${profile.name} | ${profile.title}`;
+const canonical = new URL('/', Astro.site);
+const ogImage = new URL(shareImage, Astro.site);
+---
+
+<!doctype html>
+<html lang={profile.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={profile.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={profile.description} />
+    <meta property="og:url" content={canonical.toString()} />
+    <meta property="og:image" content={ogImage.toString()} />
+    <meta property="og:image:alt" content={profile.name} />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="800" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('jimmy-color-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {
+        // The stylesheet follows the system preference if storage is unavailable.
+      }
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
